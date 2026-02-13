@@ -2,104 +2,77 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Menu, X, ChevronRight } from "lucide-react";
 
-const Navbar = () => {
+const navLinks = [
+  { name: "Solutions", href: "/features" },
+  { name: "Success Stories", href: "/testimonials" },
+  { name: "About", href: "/about" },
+  { name: "Pricing", href: "/#pricing" }
+];
+
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Features", href: "#features" },
-    { name: "Solutions", href: "#solutions" },
-    { name: "Testimonials", href: "#testimonials" },
-    { name: "Pricing", href: "#pricing" },
-  ];
-
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 backdrop-blur-md shadow-lg py-4"
-          : "bg-transparent py-6"
-      }`}
-    >
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-md border-b border-gray-100 py-4 shadow-sm' : 'bg-transparent py-6'}`}>
       <div className="container mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:bg-blue-700 transition-colors">
-            R
-          </div>
-          <span className={`text-2xl font-bold tracking-tight ${scrolled ? "text-slate-900" : "text-white"}`}>
-            RiceOps
-          </span>
+        <Link href="/" className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-[#008060] rounded flex items-center justify-center text-white font-bold">R</div>
+          <span className="text-xl font-bold text-[#002e25] tracking-tight">RiceOps</span>
         </Link>
 
-        {/* Desktop Nav */}
+        {/* Desktop links */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className={`text-sm font-medium hover:text-blue-500 transition-colors ${
-                scrolled ? "text-slate-600" : "text-slate-200"
-              }`}
+              className="text-sm font-semibold text-[#6d7175] hover:text-[#008060] transition-colors"
             >
               {link.name}
             </Link>
           ))}
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg shadow-blue-500/30 flex items-center gap-2">
-            Get Started <ArrowRight size={16} />
-          </button>
+          <div className="h-4 w-px bg-gray-200 mx-2" />
+          <Link href="/login" className="text-sm font-semibold text-[#202223] hover:text-[#008060]">
+            Log in
+          </Link>
+          <Link href="/login" className="bg-[#008060] text-white px-5 py-2.5 rounded font-semibold text-sm hover:bg-[#004c3f] transition-all flex items-center gap-2">
+            Admin Dashboard <ChevronRight size={14} />
+          </Link>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-slate-900"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? (
-            <X className={scrolled ? "text-slate-900" : "text-white"} />
-          ) : (
-            <Menu className={scrolled ? "text-slate-900" : "text-white"} />
-          )}
+        {/* Mobile toggle */}
+        <button className="md:hidden text-[#002e25]" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-white shadow-xl p-6 md:hidden flex flex-col gap-4 border-t"
-          >
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-slate-600 font-medium hover:text-blue-600 py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <button className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium mt-2">
-              Get Started
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="absolute top-full left-0 right-0 bg-white border-b border-gray-100 p-6 flex flex-col gap-4 md:hidden shadow-xl"
+        >
+          {navLinks.map((link) => (
+            <Link key={link.name} href={link.href} className="text-lg font-bold text-[#002e25]" onClick={() => setIsOpen(false)}>
+              {link.name}
+            </Link>
+          ))}
+          <Link href="/login" className="bg-[#008060] text-white py-4 rounded text-center font-bold">
+            Get Started
+          </Link>
+        </motion.div>
+      )}
     </nav>
   );
-};
-
-export default Navbar;
+}

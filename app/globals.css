@@ -1,26 +1,119 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Shopify-Inspired Professional Palette */
+  --color-shopify-green: #008060;
+  --color-shopify-green-dark: #004c3f;
+  --color-shopify-navy: #002e25;
+  --color-shopify-gray: #f6f6f7;
+  --color-shopify-border: #e1e3e5;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-shopify: 0.5rem;
+
+  --color-background: white;
+  --color-foreground: #202223;
+
+  --color-primary: var(--color-shopify-green);
+  --color-primary-foreground: white;
+
+  --color-secondary: #f1f2f3;
+  --color-secondary-foreground: #202223;
+
+  --color-muted: #f6f6f7;
+  --color-muted-foreground: #6d7175;
+
+  --color-accent: #f1f2f3;
+  --color-accent-foreground: #202223;
+
+  --color-border: #e1e3e5;
+  --color-input: #e1e3e5;
+
+  --shadow-shopify: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .shopify-button-primary {
+    background-color: var(--color-shopify-green);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-shopify);
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .shopify-button-primary:hover {
+    background-color: var(--color-shopify-green-dark);
+  }
+
+  .shopify-button-secondary {
+    background-color: white;
+    border: 1px solid #babfc3;
+    color: #202223;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-shopify);
+    transition: all 0.2s;
+  }
+
+  .shopify-button-secondary:hover {
+    background-color: #f6f6f7;
+  }
+
+  .shopify-card {
+    background-color: white;
+    border: 1px solid var(--color-shopify-border);
+    border-radius: var(--radius-shopify);
+    box-shadow: var(--shadow-shopify);
+    padding: 1.5rem;
+  }
+
+  .text-title-lg {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--color-shopify-navy);
+  }
+
+  @media (min-width: 768px) {
+    .text-title-lg {
+      font-size: 3rem;
+      line-height: 1;
+    }
+  }
+
+  .text-body {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: var(--color-shopify-muted-foreground);
+  }
+
+
+  .dotted-pattern {
+    background-image: radial-gradient(circle, #e1e3e5 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+  }
+
+  .warm-gradient-bg {
+    background: radial-gradient(circle at top right, rgba(0, 128, 96, 0.08), transparent 50%),
+      radial-gradient(circle at bottom left, rgba(0, 46, 37, 0.05), transparent 50%),
+      #ffffff;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
 }
